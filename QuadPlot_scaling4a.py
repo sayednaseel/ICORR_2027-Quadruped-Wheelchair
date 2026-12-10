@@ -30,8 +30,8 @@ clear_output()
 ## Select dataset
 # Get the directory of the current script
 script_dir = os.path.dirname(os.path.abspath(__file__))
-csv_file = os.path.join(script_dir, 'Scaling-stairs2block', 'Go2W_Data.csv') # t 25 to 31
-#csv_file = os.path.join(script_dir, 'Scaling-flatwalk', 'Go2W_time_Data.csv') # t 9 to 15
+#csv_file = os.path.join(script_dir, 'Scaling-stairs2block', 'Go2W_Data.csv') # t 25 to 31
+csv_file = os.path.join(script_dir, 'Scaling-flatwalk', 'Go2W_time_Data.csv') # t 9 to 15
 
 
 
@@ -57,8 +57,8 @@ time_s=df['Time']
 #'Stairs 2 block back' 25 to 36
 idx_start = np.searchsorted(time_s,0)
 idx_end   = np.searchsorted(time_s, max(time_s))
-idx_start = np.searchsorted(time_s,25)
-idx_end   = np.searchsorted(time_s,31)
+# idx_start = np.searchsorted(time_s,25)
+# idx_end   = np.searchsorted(time_s,31)
 
 # %% Each leg figures
 

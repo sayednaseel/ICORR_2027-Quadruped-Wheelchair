@@ -1,0 +1,340 @@
+<mujoco model="quadWC">
+  <compiler angle="radian" meshdir="assets" texturedir="assets" autolimits="true" />
+  <!--v2:
+  thinner torso collision boxes to allow more hipROM-->
+  <!--v3:
+  new lighter 50kg torso with gaps for hip flexion, small wheel motors-->
+
+  <option cone="elliptic" impratio="100" />
+
+  <default>
+    <default class="quadWC">
+      <geom friction="0.6" margin="0.001" />
+      <joint axis="0 1 0" damping="2" armature="0.01" frictionloss="0.2" />
+      <position kp="100" forcerange="-800 800" />
+      <default class="abduction">
+        <joint axis="1 0 0" damping="1" range="-0.802851 0.802851" />
+        <position ctrlrange="-0.802851 0.802851" />
+      </default>
+      <default class="hip front">
+        <joint range="-1.5708 1.308997" />
+        <position ctrlrange="-1.5708 1.308997" />
+      </default>
+      <default class="hip rear">
+        <joint range="-1.308997 1.5708" />
+        <position ctrlrange="-1.308997 1.5708" />
+      </default>
+      <default class="knee">
+        <!--<joint range="-2.0944 2.0944" />-->
+        <joint range="-2.356 2.356" />
+        <position ctrlrange="-2.356 2.356" />
+      </default>
+      <default class="wheel">
+        <joint axis="0 1 0" damping="0.1" armature="0.01" frictionloss="0" />
+        <velocity kv="5" ctrlrange="-30 30" forcerange="-800 800" />
+      </default>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" material="dark" />
+      </default>
+      <default class="collision">
+        <geom group="3" type="capsule" />
+        <!--<default
+        class="hip_left">
+          <geom size="0.04 0.04" quat="1 1 0 0" type="cylinder" pos="0 0.055 0" />
+        </default>
+        <default class="hip_right">
+          <geom size="0.04 0.04" quat="1 1 0 0" type="cylinder" pos="0 -0.055 0" />
+        </default>--> <!--No
+        Abad collision box for quadWC-->
+        <default class="thigh1right">
+          <geom type="cylinder" size="0.02 0.0525" quat="1 1 0 0" pos="0 -0.0525 0" />
+        </default>
+        <default class="thigh2right">
+          <geom type="box" size="0.020048 0.01 0.125" quat="1 0 0 0" pos="0 -0.115 -0.125" />
+        </default>
+        <default class="thigh1left">
+          <geom type="cylinder" size="0.02 0.0525" quat="1 1 0 0" pos="0 0.0525 0" />
+        </default>
+        <default class="thigh2left">
+          <geom type="box" size="0.020048 0.01 0.125" quat="1 0 0 0" pos="0 0.115 -0.125" />
+        </default>
+        <!--<default
+        class="thigh3">
+          <geom size="0.015" fromto="-0.02 0 -0.16 0 0 -0.2" />
+        </default>-->
+        <default class="calf1right">
+<!--      <geom type="cylinder" size="0.02 0.0525" quat="1 1 0 0" pos="0 0.0525 0" />
+-->       <geom type="cylinder" size="0.02 0.0525" quat="1 1 0 0" pos="0 0 0" />
+        </default>
+        <default class="calf2right">
+          <geom type="box" size="0.020048 0.01 0.125" quat="1 0 0 0" pos="0 0.0425 -0.125" />
+        </default>
+        <default class="calf1left">
+          <geom type="cylinder" size="0.02 0.0525" quat="1 1 0 0" pos="0 0 0" />
+        </default>
+        <default class="calf2left">
+          <geom type="box" size="0.020048 0.01 0.125" quat="1 0 0 0" pos="0 -0.0425 -0.125" />
+        </default>
+        <!--<default
+        class="foot">
+          <geom type="sphere" size="0.02" pos="0 0 -0.2" priority="1" solimp="0.015 1 0.02"
+            condim="6"
+            friction="0.8 0.02 0.01" />
+        </default>-->
+        <default class="wheel_motor_right">
+          <geom type="cylinder" size="0.042 0.01" quat="1 1 0 0" pos="0 -0.01 0" />
+        </default>
+        <default class="wheel_tire_right">
+          <geom type="cylinder" size="0.086 0.026343" quat="1 1 0 0" pos="0 -0.05326 0"
+            priority="1" condim="3" friction="1 0.005 0.0001"
+            solref="0.04 1" solimp="0.9 0.95 0.001 0.5 2" />
+        </default>
+        <default class="wheel_motor_left">
+          <geom type="cylinder" size="0.042 0.01" quat="1 1 0 0" pos="0 0.01 0" />
+        </default>
+        <default class="wheel_tire_left">
+          <geom type="cylinder" size="0.086 0.026343" quat="1 1 0 0" pos="0 0.05326 0"
+            priority="1" condim="3" friction="1 0.005 0.0001"
+            solref="0.04 1" solimp="0.9 0.95 0.001 0.5 2" />
+        </default>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <material name="dark" specular="0" shininess="0.25" rgba="0.2 0.2 0.2 1" />
+    <material name="abad_color" specular="0" shininess="0.25" rgba="0.796 0.820 0.937 1" />
+    <material name="hip_color" specular="0" shininess="0.25" rgba="0.796 0.820 0.937 1" />
+    <material name="thigh_color" specular="0" shininess="0.25" rgba="0.231 0.141 0.071 1" />
+    <material name="calf_color" specular="0" shininess="0.25" rgba="1 0 0 1" />
+    <material name="wheel_color" specular="0" shininess="0.25" rgba="0.796 0.820 0.937 1" />
+
+    <!--<texture
+    type="2d" name="quadWCskin" file="quadWCskin.png"/>-->
+    <!-- <material name="carbonfibre" texture="quadWCskin" specular="0" shininess="0.25"/>-->
+    <material name="Torso_color" specular="0" shininess="0.25" rgba="0.2 0.2 0.2 1" />
+
+
+    <!--
+    <mesh class="quadWC" file="hip.obj"/>
+    <mesh class="quadWC" file="thigh.obj"/>
+    <mesh class="quadWC" file="thigh_mirror.obj"/>
+    <mesh class="quadWC" file="wheel.obj"/>-->
+    <mesh class="quadWC" name="wheel" file="quadWC4Mujoco-Wheelv5.STL" />
+    <mesh class="quadWC" name="calf" file="quadWC4Mujoco-Calfv5.STL" />
+    <mesh class="quadWC" name="thigh" file="quadWC4Mujoco-Thighv5.STL" />
+    <mesh class="quadWC" name="abad" file="quadWC4Mujoco-Abadsegv5.STL" />
+    <mesh class="quadWC" name="trunk" file="quadWC4Mujoco-trunkandhumanv5.STL" />
+  </asset>
+
+  <worldbody>
+    <light name="spotlight" mode="targetbodycom" target="trunk" pos="0 -1 2" />
+    <body name="trunk" pos="0 0 1" childclass="quadWC">
+      <freejoint name="free" />
+      <inertial mass="151.01358" pos="0.00891 -0.00031 0.32988"
+        fullinertia="18.06645 23.87322 9.62224 0.01434 4.61054 -0.00512" />
+      <geom class="visual" mesh="trunk" material="Torso_color" />
+      <!--<geom
+      class="collision" size="0.214 0.2 0.0756" type="box" />
+      <geom class="collision" size="0.35 0.11064 0.0756" type="box" />-->
+      <geom class="collision" size="0.214 0.176 0.0756" type="box" />
+      <geom class="collision" size="0.35 0.11064 0.0756" type="box" />
+      <geom class="collision" pos="0 0 0.59617" size="0.35 0.29 0.5206" type="box" /><!--human
+      box-->
+      <!--<geom
+      class="collision" quat="1 0 1 0" pos="0 -0.04 0" size="0.058 0.125" type="cylinder" />
+      <geom class="collision" quat="1 0 1 0" pos="0 +0.04 0" size="0.058 0.125" type="cylinder" />
+      <geom class="collision" pos="0.25 0 0" size="0.005 0.06 0.05" type="box" />
+      <geom class="collision" pos="0.25 0.06 -0.01" size="0.009 0.035" />
+      <geom class="collision" pos="0.25 -0.06 -0.01" size="0.009 0.035" />
+      <geom class="collision" pos="0.25 0 -0.05" size="0.005 0.06" quat="1 1 0 0" />
+      <geom class="collision" pos="0.255 0 0.0355" size="0.021 0.052" quat="1 1 0 0" />--> <!--Old
+      trunk collision-->
+      <body name="FR_Abad" pos="0.254 -0.17864 0">
+        <inertial mass="6.68" pos="0.013151 0.022455 0"
+          fullinertia="0.012099 0.035417 0.034498 -0.007682 0 0" />
+        <joint class="abduction" name="FR_abad_joint" />
+        <geom class="visual" mesh="abad" quat="1 0 0 0" material="abad_color" />
+        <!--<geom
+        class="hip_right" />-->
+        <site name='FR_in_shoulder' pos='0 0 0' quat='1 0 0 0' size='0.01'
+          rgba="0.796 0.820 0.937 1" />
+        <body name="FR_thigh" pos="0.065459 0.03 0">
+          <inertial mass="8.41" pos="0 -0.09326 -0.08145"
+            fullinertia="0.11979 0.11708 0.01767 0 0 -0.01489" />
+          <joint class="hip front" name="FR_thigh_joint" />
+          <geom class="visual" mesh="thigh" material="thigh_color" />
+          <geom class="thigh1right" />
+          <geom class="thigh2right" />
+          <site name='FR_out_shoulder' pos='0 0 0' quat='1 0 0 0' size='0.01' rgba="0 0 0 0" />
+          <body name="FR_calf" pos="0 -0.105 -0.25">
+            <inertial mass="8.015" pos="0 0.027003 -0.060361"
+              fullinertia="0.08222 0.082246 0.012196 0 0 0.007498" />
+            <joint class="knee" name="FR_calf_joint" />
+            <geom class="visual" mesh="calf" material="calf_color" />
+            <geom class="calf1right" />
+            <geom class="calf2right" />
+            <!-- <geom class="foot" />-->
+            <site name='FR_elbow' pos='0 0 0' quat='1 0 0 0' size='0.01' rgba="0 1 1 1" />
+            <site name='FR_foot' pos='0 0.0325 -0.336' size='0.01' rgba="0 0 0 0" />
+            <body name="FR_Wheel" pos="0 0.0325 -0.25">
+              <inertial mass="0.766682" pos="0.000012 -0.035628 -0.000007"
+                fullinertia="0.001494 0.002154 0.001493 0 -0.000001 0" />
+              <joint class="wheel" name="FR_wheel_joint" />
+              <geom class="visual" mesh="wheel" quat=" 1 0 0 0" material="wheel_color" />
+              <geom class="wheel_motor_right" />
+              <geom class="wheel_tire_right" />
+              <site name='FR_in_ankle' pos='0 0 0' quat='1 0 0 0' size='0.01' rgba="0 1 1 1" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="FL_Abad" pos="0.254 0.17864 0">
+        <inertial mass="6.68" pos="0.013151 -0.022455 0"
+          fullinertia="0.012099 0.035417 0.034498 0.007682 0 0" />
+        <joint class="abduction" name="FL_abad_joint" />
+        <geom class="visual" mesh="abad" quat="0 1 0 0" material="abad_color" />
+        <!--<geom
+        class="hip_left" />-->
+        <!--<geom
+        class="collision" size="0.04 0.04" pos="0 0.055 0" quat="1 1 0 0" type="cylinder"/>-->
+        <site name='FL_in_shoulder' pos='0 0 0' quat='1 0 0 0' size='0.01'
+          rgba="0.796 0.820 0.937 1" />
+        <body name="FL_thigh" pos="0.065459 -0.03 0">
+          <inertial mass="8.41" pos="0 0.09326 -0.08145"
+            fullinertia="0.11979 0.11708 0.01767 0 0 0.01489" />
+          <joint class="hip front" name="FL_thigh_joint" />
+          <geom class="visual" mesh="thigh" quat="0 0 0 1" material="thigh_color" />
+          <geom class="thigh1left" />
+          <geom class="thigh2left" />
+          <site name='FL_out_shoulder' pos='0 0 0' quat='1 0 0 0' size='0.01' rgba="0 0 0 0" />
+          <body name="FL_calf" pos="0 0.105 -0.25">
+            <inertial mass="8.015" pos="0 -0.027003 -0.060361"
+              fullinertia="0.08222 0.082246 0.012196 0 0 -0.007498" />
+            <joint class="knee" name="FL_calf_joint" />
+            <geom class="visual" mesh="calf" quat="0 0 0 1" material="calf_color" />
+            <geom class="calf1left" />
+            <geom class="calf2left" />
+            <!--<geom
+            class="foot" />-->
+            <site name='FL_elbow' pos='0 0 0' quat='1 0 0 0' size='0.01' rgba="0 1 1 1" />
+            <site name='FL_foot' pos='0 -0.0325 -0.336' quat='1 0 0 0' size='0.01' rgba="0 0 0 0" />
+            <body name="FL_Wheel" pos="0 -0.0325 -0.25">
+              <inertial mass="0.766682" pos="0.000012 0.035628 -0.000007"
+                fullinertia="0.001494 0.002154 0.001493 0 -0.000001 0" />
+              <joint class="wheel" name="FL_wheel_joint" />
+              <geom class="visual" mesh="wheel" quat=" 0 0 0 1" material="wheel_color" />
+              <geom class="wheel_motor_left" />
+              <geom class="wheel_tire_left" />
+              <site name='FL_in_ankle' pos='0 0 0' quat='1 0 0 0' size='0.01' rgba="0 1 1 1" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="RR_Abad" pos="-0.254 -0.17864 0">
+        <inertial mass="6.68" pos="-0.013151 0.022455 0"
+          fullinertia="0.012099 0.035417 0.034498 0.007682 0 0" />
+        <joint class="abduction" name="RR_abad_joint" />
+        <geom class="visual" quat="0 0 1 0" mesh="abad" material="abad_color" />
+        <!--<geom
+        class="hip_right" />-->
+        <site name='RR_in_shoulder' pos='0 0 0' quat='1 0 0 0' size='0.01'
+          rgba="0.796 0.820 0.937 1" />
+        <body name="RR_thigh" pos="-0.065459 0.03 0">
+          <inertial mass="8.41" pos="0 -0.09326 -0.08145"
+            fullinertia="0.11979 0.11708 0.01767 0 0 -0.01489" />
+          <joint class="hip rear" name="RR_thigh_joint" />
+          <geom class="visual" mesh="thigh" material="thigh_color" />
+          <geom class="thigh1right" />
+          <geom class="thigh2right" />
+          <site name='RR_out_shoulder' pos='0 0 0' quat='1 0 0 0' size='0.01' rgba="0 0 0 0" />
+          <body name="RR_calf" pos="0 -0.105 -0.25">
+             <inertial mass="8.015" pos="0 0.027003 -0.060361"
+              fullinertia="0.08222 0.082246 0.012196 0 0 0.007498" />
+            <joint class="knee" name="RR_calf_joint" />
+            <geom class="visual" mesh="calf" material="calf_color" />
+            <geom class="calf1right" />
+            <geom class="calf2right" />
+            <!--<geom
+            class="foot" />-->
+            <site name='RR_elbow' pos='0 0 0' quat='1 0 0 0' size='0.01' rgba="0 1 1 1" />
+            <site name='RR_foot' pos='0 0.0325 -0.336' quat='1 0 0 0' size='0.01' rgba="0 0 0 0" />
+             <body name="RR_Wheel" pos="0 0.0325 -0.25">
+              <inertial mass="0.766682" pos="0.000012 -0.035628 -0.000007"
+                fullinertia="0.001494 0.002154 0.001493 0 -0.000001 0" />
+              <joint class="wheel" name="RR_wheel_joint" />
+              <geom class="visual" mesh="wheel" quat="1 0 0 0" material="wheel_color" />
+              <geom class="wheel_motor_right" />
+              <geom class="wheel_tire_right" />
+              <site name='RR_in_ankle' pos='0 0 0' quat='1 0 0 0' size='0.01' rgba="0 1 1 1" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="RL_Abad" pos="-0.254 0.17864 0">
+        <inertial mass="6.68" pos="-0.013151 -0.022455 0"
+          fullinertia="0.012099 0.035417 0.034498 -0.007682 0 0" />
+        <joint class="abduction" name="RL_abad_joint" />
+        <geom class="visual" quat="0 0 0 1" mesh="abad" material="abad_color" />
+        <!--<geom
+        class="hip_left" />-->
+        <site name='RL_in_shoulder' pos='0 0 0' quat='1 0 0 0' size='0.01'
+          rgba="0.796 0.820 0.937 1" />
+        <body name="RL_thigh" pos="-0.065459 -0.03 0">
+          <inertial mass="8.41" pos="0 0.09326 -0.08145"
+            fullinertia="0.11979 0.11708 0.01767 0 0 0.01489" />
+          <joint class="hip rear" name="RL_thigh_joint" />
+          <geom class="visual" mesh="thigh" quat="0 0 0 1" material="thigh_color" />
+          <geom class="thigh1left" />
+          <geom class="thigh2left" />
+          <site name='RL_out_shoulder' pos='0 0 0' quat='1 0 0 0' size='0.01' rgba="0 0 0 0" />
+          <body name="RL_calf" pos="0 0.105 -0.25">
+            <inertial mass="8.015" pos="0 -0.027003 -0.060361"
+              fullinertia="0.08222 0.082246 0.012196 0 0 -0.007498" />
+            <joint class="knee" name="RL_calf_joint" />
+            <geom class="visual" mesh="calf" quat="0 0 0 1" material="calf_color" />
+            <geom class="calf1left" />
+            <geom class="calf2left" />
+            <!--<geom
+            class="foot" />-->
+            <site name='RL_elbow' pos='0 0 0' quat='1 0 0 0' size='0.01' rgba="0 1 1 1" />
+            <site name='RL_foot' pos='0 -0.0325 -0.336' quat='1 0 0 0' size='0.01' rgba="0 0 0 0" />
+            <body name="RL_Wheel" pos="0 -0.0325 -0.25">
+              <inertial mass="0.766682" pos="0.000012 0.035628 -0.000007"
+                fullinertia="0.001494 0.002154 0.001493 0 -0.000001 0" />
+              <joint class="wheel" name="RL_wheel_joint" />
+              <geom class="visual" mesh="wheel" quat=" 0 0 0 1" material="wheel_color" />
+              <geom class="wheel_motor_left" />
+              <geom class="wheel_tire_left" />
+              <site name='RL_in_ankle' pos='0 0 0' quat='1 0 0 0' size='0.01' rgba="0 1 1 1" />
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="FR_abad" joint="FR_abad_joint" />
+    <motor name="FR_thigh" joint="FR_thigh_joint" />
+    <motor name="FR_calf" joint="FR_calf_joint" />
+    <motor name="FR_wheel" joint="FR_wheel_joint" />
+    <motor name="FL_abad" joint="FL_abad_joint" />
+    <motor name="FL_thigh" joint="FL_thigh_joint" />
+    <motor name="FL_calf" joint="FL_calf_joint" />
+    <motor name="FL_wheel" joint="FL_wheel_joint" />
+    <motor name="RR_abad" joint="RR_abad_joint" />
+    <motor name="RR_thigh" joint="RR_thigh_joint" />
+    <motor name="RR_calf" joint="RR_calf_joint" />
+    <motor name="RR_wheel" joint="RR_wheel_joint" />
+    <motor name="RL_abad" joint="RL_abad_joint" />
+    <motor name="RL_thigh" joint="RL_thigh_joint" />
+    <motor name="RL_calf" joint="RL_calf_joint" />
+    <motor name="RL_wheel" joint="RL_wheel_joint" />
+  </actuator>
+  <!--Settign motor saturation limits in parameters.py-->
+  <!-- <keyframe>
+    <key name="home" qpos="0 0 0.27 1 0 0 0 0 0.9 -1.8 0 0.9 -1.8 0 0.9 -1.8 0 0.9 -1.8"
+      ctrl="0 0.9 -1.8 0 0.9 -1.8 0 0.9 -1.8 0 0.9 -1.8"/>
+  </keyframe> -->
+</mujoco>

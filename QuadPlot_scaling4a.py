@@ -30,8 +30,8 @@ clear_output()
 ## Select dataset
 # Get the directory of the current script
 script_dir = os.path.dirname(os.path.abspath(__file__))
-csv_file = os.path.join(script_dir, 'Stairs 2 block back', 'Go2W_Data.csv') # t 25 to 31
-#csv_file = os.path.join(script_dir, 'MAKO Unitree controller 20kg-loaded flat', 'Go2W_time_Data.csv') # t 9 to 15
+csv_file = os.path.join(script_dir, 'Scaling-stairs2block', 'Go2W_Data.csv') # t 25 to 31
+#csv_file = os.path.join(script_dir, 'Scaling-flatwalk', 'Go2W_time_Data.csv') # t 9 to 15
 
 
 
